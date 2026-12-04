@@ -2,11 +2,11 @@ package org.cytoscape.rest.internal.resource;
 
 import java.util.Set;
 
-import javax.validation.constraints.NotNull;
-import javax.ws.rs.GET;
-import javax.ws.rs.Path;
-import javax.ws.rs.Produces;
-import javax.ws.rs.core.MediaType;
+import jakarta.validation.constraints.NotNull;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;

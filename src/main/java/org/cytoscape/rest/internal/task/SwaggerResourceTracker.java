@@ -1,8 +1,8 @@
 package org.cytoscape.rest.internal.task;
 
-import javax.ws.rs.Path;
-import javax.ws.rs.core.Feature;
-import javax.ws.rs.ext.Provider;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.core.Feature;
+import jakarta.ws.rs.ext.Provider;
 
 import org.cytoscape.rest.internal.resource.CyRESTSwagger;
 import org.osgi.framework.BundleContext;

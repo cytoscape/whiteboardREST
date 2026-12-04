@@ -49,12 +49,12 @@ import org.cytoscape.rest.internal.task.AllAppsStartedListener;
 import org.cytoscape.rest.internal.task.AutomationAppTracker;
 import org.cytoscape.rest.internal.task.ResourceManager;
 
-import com.fasterxml.jackson.module.jaxb.JaxbAnnotationModule;
 
 import org.osgi.framework.BundleContext;
 import org.osgi.util.tracker.ServiceTracker;
 
 import org.slf4j.Logger;
+import org.cytoscape.rest.internal.jaxrs.JaxrsWhiteboard;
 import org.slf4j.LoggerFactory;
 
 
@@ -66,6 +66,7 @@ public class CyActivator extends AbstractCyActivator
 
 	private String port = "1234";
 	private	AutomationAppTracker automationAppTracker = null;
+	private JaxrsWhiteboard whiteboard = null;
 	private ServiceTracker cytoscapeJsWriterFactory = null;
 	private ServiceTracker cytoscapeJsReaderFactory = null;
 
@@ -137,9 +138,17 @@ public class CyActivator extends AbstractCyActivator
     final Properties edgeListReaderFactoryProps = new Properties();
     edgeListReaderFactoryProps.setProperty("ID", "edgeListReaderFactory");
     registerService(bc, edgeListReaderFactory, InputStreamTaskFactory.class, edgeListReaderFactoryProps);
+    // NetworkResource looks the factory up by its concrete class
+    registerService(bc, edgeListReaderFactory, EdgeListReaderFactory.class, new Properties());
 
-		// Thread thread = new Thread(new KickJaxb());
-		// thread.start();
+		// Publish the Jersey (Jakarta REST) application. Resources are SCR components that appear as OSGi services
+		// at their own pace; the whiteboard follows them and reloads the application as they come and go.
+		try {
+			whiteboard = new JaxrsWhiteboard(bc, automationAppTracker);
+			whiteboard.start();
+		} catch (Exception e) {
+			logger.error("Unable to start CyREST", e);
+		}
 	}
 
 	public class KickJaxb implements Runnable {
@@ -156,6 +165,10 @@ public class CyActivator extends AbstractCyActivator
 
 	@Override
 	public void shutDown() {
+		if (whiteboard != null) {
+			whiteboard.stop();
+			whiteboard = null;
+		}
 		if (cytoscapeJsWriterFactory != null) {
       cytoscapeJsWriterFactory.close();
     }

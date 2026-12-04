@@ -6,19 +6,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.validation.constraints.NotNull;
-import javax.ws.rs.Consumes;
-import javax.ws.rs.GET;
-import javax.ws.rs.POST;
-import javax.ws.rs.Path;
-import javax.ws.rs.PathParam;
-import javax.ws.rs.Produces;
+import jakarta.validation.constraints.NotNull;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
 
-import javax.ws.rs.core.Context;
-import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.MultivaluedMap;
-import javax.ws.rs.core.Response;
-import javax.ws.rs.core.UriInfo;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.MultivaluedMap;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriInfo;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
@@ -86,7 +86,7 @@ public class CommandResource extends AbstractResource
 		return logger;
 	}
 	
-	public final class CommandWebApplicationException extends javax.ws.rs.WebApplicationException {
+	public final class CommandWebApplicationException extends jakarta.ws.rs.WebApplicationException {
 		public CommandWebApplicationException(int status) {
 			super(status);
 		}
@@ -324,7 +324,7 @@ public class CommandResource extends AbstractResource
 	private final String handleCommand(final String namespace, final String command,
 			final MultivaluedMap<String, String> queryParameters,
 			final MessageHandler handler
-			) throws javax.ws.rs.WebApplicationException {
+			) throws jakarta.ws.rs.WebApplicationException {
 
 		final List<String> args = available.getArguments(namespace, command);
 
@@ -346,7 +346,7 @@ public class CommandResource extends AbstractResource
 			final String namespace, final String command,
 			final MultivaluedMap<String, String> args,
 			final MessageHandler handler
-			) throws javax.ws.rs.WebApplicationException {
+			) throws jakarta.ws.rs.WebApplicationException {
 
 		final List<String> commands = available.getCommands(namespace);
 		if (commands == null || commands.size() == 0) {
@@ -391,7 +391,7 @@ public class CommandResource extends AbstractResource
 			final String namespace, final String command,
 			final Map<String, Object> args,
 			final MessageHandler handler,
-			CommandResourceTaskObserver taskObserver) throws javax.ws.rs.WebApplicationException {
+			CommandResourceTaskObserver taskObserver) throws jakarta.ws.rs.WebApplicationException {
 
 		taskManager.execute(ceTaskFactory.createTaskIterator(namespace,
 				command, args, taskObserver), taskObserver);
@@ -487,7 +487,7 @@ public class CommandResource extends AbstractResource
 	}
 
 	@SuppressWarnings("serial")
-	public class CustomNotFoundException extends javax.ws.rs.WebApplicationException {
+	public class CustomNotFoundException extends jakarta.ws.rs.WebApplicationException {
 		public CustomNotFoundException() {
 			super(404);
 		}

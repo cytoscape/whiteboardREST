@@ -11,13 +11,14 @@
 		<bundle.namespace>org.cytoscape.rest</bundle.namespace>
 		<maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
 		<maven-surefire-plugin.version>3.0.0-M3</maven-surefire-plugin.version>
-		<maven-bundle-plugin.version>5.1.9</maven-bundle-plugin.version>
+		<maven-bundle-plugin.version>6.0.0</maven-bundle-plugin.version>
 		<osgi.api.version>7.0.0</osgi.api.version>
     <osgi.compendium.version>7.0.0</osgi.compendium.version>
  
- 		<karaf.version>4.4.7</karaf.version>
+ 		<karaf.version>4.5.0</karaf.version>
 		<junit.version>4.12</junit.version>
-		<jersey.version>2.23</jersey.version>
+		<jersey.version>3.1.10</jersey.version>
+		<swagger.version>2.2.39</swagger.version>
 
 		<rest.api.version>v1</rest.api.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -144,8 +145,15 @@
 						<Bundle-SymbolicName>${bundle.symbolicName}</Bundle-SymbolicName>
 						<Bundle-Version>${project.version}</Bundle-Version>
 						<Bundle-Activator>${bundle.namespace}.internal.CyActivator</Bundle-Activator>
-            <Embed-Dependency>*;scope=!provided|test;groupId=!org.cytoscape</Embed-Dependency>
-						<Import-Package>*;resolution:=optional</Import-Package>
+            <Embed-Dependency>*;scope=compile|runtime;groupId=!org.cytoscape;artifactId=!jackson-annotations|jackson-core|jackson-databind|jackson-dataformat-yaml|jackson-module-jakarta-xmlbind-annotations|snakeyaml|slf4j-api|jakarta.validation-api|jakarta.xml.bind-api|jakarta.activation-api|jakarta.ws.rs-api|jakarta.inject-api|jakarta.annotation-api</Embed-Dependency>
+            <Embed-Transitive>true</Embed-Transitive>
+						<!-- the JAX-RS runtime comes from separate bundles (cytoscape-rest feature): fail loudly if it is missing -->
+						<Import-Package>
+							jakarta.ws.rs*,
+							jakarta.servlet*,
+							org.glassfish.jersey*,
+							*;resolution:=optional
+						</Import-Package>
 						<Private-Package>${bundle.namespace}.internal.*</Private-Package>
             <Include-Resource>
               /swagger-ui=${project.build.directory}/resources/swagger-ui/META-INF/resources/webjars/swagger-ui/5.17.14,
@@ -228,53 +236,83 @@
     </dependency>
 
     <dependency>
-      <groupId>org.osgi</groupId>
-      <artifactId>org.osgi.service.cdi</artifactId>
-      <version>1.0.1</version>
-    </dependency>
-
-    <dependency>
        <groupId>org.osgi</groupId>
        <artifactId>org.osgi.service.component.annotations</artifactId>
        <version>1.4.0</version>
        <scope>provided</scope>
      </dependency>
 
-     <dependency>
-        <groupId>javax.ws.rs</groupId>
-        <artifactId>javax.ws.rs-api</artifactId>
-        <version>2.1</version>
-        <scope>provided</scope>
-     </dependency>
+<dependency>
+      <groupId>jakarta.ws.rs</groupId>
+      <artifactId>jakarta.ws.rs-api</artifactId>
+      <version>3.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+      <version>3.0.2</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Jersey is provided by the cytoscape-rest Karaf feature -->
+    <dependency>
+      <groupId>org.glassfish.jersey.core</groupId>
+      <artifactId>jersey-server</artifactId>
+      <version>${jersey.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.glassfish.jersey.containers</groupId>
+      <artifactId>jersey-container-servlet</artifactId>
+      <version>${jersey.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.glassfish.jersey.media</groupId>
+      <artifactId>jersey-media-json-jackson</artifactId>
+      <version>${jersey.version}</version>
+      <scope>provided</scope>
+    </dependency>
 
      <dependency>
        <groupId>io.swagger.core.v3</groupId>
-       <artifactId>swagger-models</artifactId>
-       <version>2.2.39</version>
+       <artifactId>swagger-models-jakarta</artifactId>
+       <version>${swagger.version}</version>
      </dependency>
 
      <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-annotations</artifactId>
-      <version>2.2.39</version>
+      <artifactId>swagger-annotations-jakarta</artifactId>
+      <version>${swagger.version}</version>
     </dependency>
 
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-jaxrs2</artifactId>
-      <version>2.2.39</version>
+      <artifactId>swagger-jaxrs2-jakarta</artifactId>
+      <version>${swagger.version}</version>
     </dependency>
 
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-integration</artifactId>
-      <version>2.2.39</version>
+      <artifactId>swagger-integration-jakarta</artifactId>
+      <version>${swagger.version}</version>
     </dependency>
 
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-core</artifactId>
-      <version>2.2.39</version>
+      <artifactId>swagger-core-jakarta</artifactId>
+      <version>${swagger.version}</version>
     </dependency>
 
     <dependency>
@@ -293,7 +331,6 @@
     <dependency>
         <groupId>com.fasterxml.jackson.datatype</groupId>
         <artifactId>jackson-datatype-jsr310</artifactId>
-        <version>2.20.1</version>
     </dependency>
 
     <!--dependency>
@@ -362,6 +399,7 @@
       <groupId>jakarta.enterprise</groupId>
       <artifactId>jakarta.enterprise.cdi-api</artifactId>
       <version>4.0.1</version>
+      <scope>provided</scope>
     </dependency>
 
     <dependency>
@@ -373,9 +411,9 @@
 
     <!-- https://mvnrepository.com/artifact/tools.jackson.module/jackson-module-jakarta-xmlbind-annotations -->
   <dependency>
-      <groupId>tools.jackson.module</groupId>
+      <groupId>com.fasterxml.jackson.module</groupId>
       <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
-      <version>3.0.3</version>
+      <scope>provided</scope>
   </dependency>
 
   <!--dependency>

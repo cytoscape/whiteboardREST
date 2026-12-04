@@ -48,8 +48,8 @@ import org.cytoscape.rest.internal.task.ResourceManager;
 
 import org.slf4j.Logger;
 
-import javax.ws.rs.core.Response.Status;
-import javax.ws.rs.WebApplicationException;
+import jakarta.ws.rs.core.Response.Status;
+import jakarta.ws.rs.WebApplicationException;
 
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;

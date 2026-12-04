@@ -2,9 +2,9 @@ package org.cytoscape.rest.internal.resource;
 
 import java.io.IOException;
 import java.io.InputStream;
-import javax.ws.rs.GET;
-import javax.ws.rs.Path;
-import javax.ws.rs.PathParam;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
