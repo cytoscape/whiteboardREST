@@ -33,7 +33,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.ci.model.CIResponse;
@@ -95,7 +94,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
  * TODO: add custom view information section
  * 
  */
-@ApplicationScoped
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.NETWORK_VIEWS_TAG)
 @Component(service = NetworkViewResource.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/v1/networks/{networkId}/views")

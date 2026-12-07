@@ -20,7 +20,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.osgi.service.component.annotations.Component;
@@ -56,7 +55,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@ApplicationScoped
 @Component(service = UIResource.class, property = { "osgi.jaxrs.resource=true" })
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.USER_INTERFACE_TAG)
 @Path("/v1/ui")
@@ -95,7 +93,7 @@ public class UIResource extends AbstractResource {
 
 		// This needs to be initialized explicitly
 		detailsTF = manager.getService(LevelOfDetails.class);
-		System.out.println("detailsTF = "+detailsTF);
+		logger.debug("detailsTF = {}", detailsTF);
 	}
 
 	/*

@@ -8,7 +8,6 @@ import org.cytoscape.io.read.InputStreamTaskFactory;
 import org.cytoscape.io.write.CyNetworkViewWriterFactory;
 import org.cytoscape.service.util.CyServiceRegistrar;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.framework.BundleContext;
 
 import org.osgi.service.component.annotations.Component;
@@ -17,7 +16,6 @@ import org.osgi.util.tracker.ServiceTracker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-//@ApplicationScoped
 //@Component(service=ResourceManager.class, immediate=true)
 public class ResourceManager {
  private final static Logger logger = LoggerFactory.getLogger(ResourceManager.class);

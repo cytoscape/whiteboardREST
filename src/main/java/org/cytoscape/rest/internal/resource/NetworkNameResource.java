@@ -18,7 +18,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.model.CyNetwork;
@@ -47,7 +46,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 import static org.cytoscape.rest.internal.resource.NetworkErrorConstants.*;
 
-@ApplicationScoped
 @Tag(name="networks")
 @Component(service = NetworkNameResource.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/v1")

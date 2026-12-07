@@ -14,7 +14,6 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.event.CyEventHelper;
@@ -42,7 +41,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@ApplicationScoped
 @Component(service = SessionResource.class, property = { "osgi.jaxrs.resource=true" })
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.SESSION_TAG)
 @Path("/v1/session")
@@ -154,7 +152,7 @@ public class SessionResource extends AbstractResource {
 	})
 	public FileModel getSessionFromFile(@Parameter(description ="Session file location as an absolute path", required = true) @QueryParam("file") String file) throws IOException
 	{
-		System.out.println("File: "+file);
+		logger.debug("File: {}", file);
 		File sessionFile = null;
 		try {
 			sessionFile = new File(file);

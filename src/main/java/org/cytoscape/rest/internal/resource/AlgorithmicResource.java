@@ -23,7 +23,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.model.CyNetwork;
@@ -77,7 +76,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
  * Runs Cytoscape tasks, such as layouts or apply Style.
  * 
  */
-@ApplicationScoped
 @Tag(name="Algorithms")
 @Component(service = AlgorithmicResource.class, property = { "osgi.jaxrs.resource=true" }, immediate=true)
 @Path("/v1/apply")

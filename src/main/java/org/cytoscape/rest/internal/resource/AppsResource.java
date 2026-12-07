@@ -10,7 +10,6 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.ci.model.CIResponse;
@@ -37,7 +36,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
  * @servicetag Server status
  * 
  */
-@ApplicationScoped
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.APPS_TAG)
 @Component(service = AppsResource.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/v1/apps")

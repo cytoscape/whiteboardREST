@@ -18,7 +18,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.model.CyColumn;
@@ -65,7 +64,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
  * REST API for CyTable objects. This is for assigned table only.
  * 
  */
-@ApplicationScoped
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.TABLES_TAG)
 @Path("/v1/networks/{networkId}/tables")
 public class TableResource extends AbstractResource {

@@ -7,7 +7,7 @@
 	 	<maven.build.timestamp.format>yyyyMMdd-HHmm</maven.build.timestamp.format>
     	<dev.build.timestamp>${maven.build.timestamp}</dev.build.timestamp>
     	-->
-		<bundle.symbolicName>org.cytoscape.rest.whiteboard-rest</bundle.symbolicName>
+		<bundle.symbolicName>org.cytoscape.rest.cy-rest</bundle.symbolicName>
 		<bundle.namespace>org.cytoscape.rest</bundle.namespace>
 		<maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
 		<maven-surefire-plugin.version>3.0.0-M3</maven-surefire-plugin.version>
@@ -16,7 +16,7 @@
     <osgi.compendium.version>7.0.0</osgi.compendium.version>
  
  		<karaf.version>4.5.0</karaf.version>
-		<junit.version>4.12</junit.version>
+		<junit.version>4.13.2</junit.version>
 		<jersey.version>3.1.10</jersey.version>
 		<swagger.version>2.2.39</swagger.version>
 
@@ -26,11 +26,11 @@
 	</properties>
 
 	<groupId>org.cytoscape</groupId>
-	<artifactId>whiteboard-rest</artifactId>
+	<artifactId>cy-rest</artifactId>
 
-	<version>3.13.3</version>
+	<version>4.0.0</version>
 	<packaging>bundle</packaging>
-	<name>whiteboardREST</name>
+	<name>cyREST</name>
 
 	<repositories>
 
@@ -155,11 +155,24 @@
 							*;resolution:=optional
 						</Import-Package>
 						<Private-Package>${bundle.namespace}.internal.*</Private-Package>
+						<!-- Apps annotate their REST resources with OpenAPI 3 (@Tag, @Operation, ...). The Swagger builder only
+						     sees those annotations if apps load the same classes, so export them from here. -->
+						<Export-Package>io.swagger.v3.oas.annotations.*;version=${swagger.version}</Export-Package>
             <Include-Resource>
               /swagger-ui=${project.build.directory}/resources/swagger-ui/META-INF/resources/webjars/swagger-ui/5.17.14,
               /swagger-ui/swagger-initializer.js=src/main/resources/swagger-initializer.js
             </Include-Resource>
 					</instructions>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>${maven-surefire-plugin.version}</version>
+				<configuration>
+					<!-- Mockito 5's inline mock maker loads a Java agent at runtime; Java 21+ only allows that silently with
+					     EnableDynamicAgentLoading. The Byte Buddy flag lets it read class files newer than it officially knows. -->
+					<argLine>-XX:+EnableDynamicAgentLoading -Dnet.bytebuddy.experimental=true</argLine>
 				</configuration>
 			</plugin>
 		</plugins>
@@ -328,6 +341,20 @@
       <version>3.20.0</version>
     </dependency>
 
+    <!-- used by CyJSONUtilImpl (the CyJSONUtil service, carried over from cyREST) -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.9.1</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.cytoscape</groupId>
+      <artifactId>util-api</artifactId>
+      <version>${cytoscape.api.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
     <dependency>
         <groupId>com.fasterxml.jackson.datatype</groupId>
         <artifactId>jackson-datatype-jsr310</artifactId>
@@ -395,12 +422,6 @@
       <scope>provided</scope>
     </dependency-->
 
-    <dependency>
-      <groupId>jakarta.enterprise</groupId>
-      <artifactId>jakarta.enterprise.cdi-api</artifactId>
-      <version>4.0.1</version>
-      <scope>provided</scope>
-    </dependency>
 
     <dependency>
       <groupId>jakarta.inject</groupId>
@@ -434,5 +455,72 @@
       <scope>provided</scope>
     </dependency>
 
+
+		<!-- Testing -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>5.18.0</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Cytoscape test support: NetworkTestSupport (model-impl), NetworkViewTestSupport (ding-presentation-impl) -->
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>model-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>model-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>event-api</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>viewmodel-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>viewmodel-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>vizmap-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>ding-presentation-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.cytoscape</groupId>
+			<artifactId>ding-presentation-impl</artifactId>
+			<version>${cytoscape.api.version}</version>
+			<type>test-jar</type>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 </project>

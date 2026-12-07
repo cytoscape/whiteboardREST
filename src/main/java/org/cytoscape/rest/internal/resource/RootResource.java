@@ -8,7 +8,6 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.osgi.service.component.annotations.Component;
@@ -25,7 +24,6 @@ import org.cytoscape.rest.internal.task.ResourceManager;
  * Root of the REST API server.
  * 
  */
-@ApplicationScoped
 @Component(service = RootResource.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/")
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.REST_SERVICE_TAG)

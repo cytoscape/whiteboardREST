@@ -1,5 +1,6 @@
 package org.cytoscape.rest.internal;
 
+import java.io.File;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -18,9 +19,12 @@ import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
-import jakarta.enterprise.context.ApplicationScoped;
 
 
+import org.cytoscape.ci.CIErrorFactory;
+import org.cytoscape.ci.CIExceptionFactory;
+import org.cytoscape.ci.CIResponseFactory;
+import org.cytoscape.util.json.CyJSONUtil;
 import org.cytoscape.app.event.AppsFinishedStartingEvent;
 import org.cytoscape.app.event.AppsFinishedStartingListener;
 import org.cytoscape.application.swing.CyAction;
@@ -109,14 +113,14 @@ public class CyActivator extends AbstractCyActivator
 			resourceManager.setAutomationAppTracker(automationAppTracker);
 
 		} catch (Exception e) {
-			System.out.println("Unable to initialize Service Trackers");
+			logger.error("Unable to initialize service trackers", e);
 			e.printStackTrace();
 		}
 
 		try {
 			setPortConfig(bc);
 		} catch (Exception e) {
-			System.out.println("Unable to set default port: "+e.toString());
+			logger.error("Unable to set the default port", e);
 		}
 
 		CyRESTCoreSwaggerAction swaggerCoreAction = new CyRESTCoreSwaggerAction(resourceManager);
@@ -129,6 +133,14 @@ public class CyActivator extends AbstractCyActivator
     registerService(bc, automationAction, CyAction.class, new Properties());
 
 
+
+		// CI (Cytoscape Interface) services. Apps that publish REST resources look these up in the service registry
+		// (CIServiceManager-style ServiceTrackers), as does CommandResource; cyREST registered them, so we must too.
+		registerService(bc, new CIResponseFactoryImpl(), CIResponseFactory.class, new Properties());
+		registerService(bc, new CIExceptionFactoryImpl(), CIExceptionFactory.class, new Properties());
+		registerService(bc, new CIErrorFactoryImpl(getLogLocation(bc)), CIErrorFactory.class, new Properties());
+		// CyJSONUtil is a Cytoscape API service (util-api) that cyREST implemented; apps use it to serialize model objects.
+		registerService(bc, new CyJSONUtilImpl(), CyJSONUtil.class, new Properties());
 
 		// Extra readers and writers
     final BasicCyFileFilter elFilter = new BasicCyFileFilter(new String[] { "el" },
@@ -158,7 +170,7 @@ public class CyActivator extends AbstractCyActivator
 				Thread.sleep(5000);
 				initiateCall();
 			} catch (Exception e) {
-				System.out.println(e.getMessage());
+				logger.debug("Initial REST call failed: {}", e.getMessage());
 			}
 		}
 	}
@@ -185,7 +197,7 @@ public class CyActivator extends AbstractCyActivator
 	 */
 	public void initiateCall() throws Exception {
 		URL url = new URI("http://"+ResourceManager.HOST+":"+ResourceManager.DEF_PORT_NUMBER+"/v1/version").toURL();
-		System.out.println("calling: "+url.toString());
+		logger.debug("Calling {}", url);
 		HttpURLConnection con = (HttpURLConnection) url.openConnection();
 		con.setRequestMethod("GET");
 		int status = con.getResponseCode();
@@ -198,6 +210,33 @@ public class CyActivator extends AbstractCyActivator
    * @throws Exception
    */
 	// TODO: get the port from the command line, if provided
+	/**
+	 * Location of Cytoscape's log file (from the org.cytoscape configuration), used by CIErrorFactory to point
+	 * clients at the log. Returns an empty URI if it can't be determined.
+	 */
+	private URI getLogLocation(BundleContext bc) {
+		String logLocation = null;
+		try {
+			ConfigurationAdmin configurationAdmin = getService(bc, ConfigurationAdmin.class);
+			if (configurationAdmin != null) {
+				Configuration config = configurationAdmin.getConfiguration("org.cytoscape", null);
+				Dictionary<?, ?> dictionary = config == null ? null : config.getProperties();
+				Object logObject = dictionary == null ? null : dictionary.get("org.cytoscape.logging.file");
+				if (logObject instanceof String)
+					logLocation = (String) logObject;
+			}
+		} catch (Exception e) {
+			logger.warn("CyREST is unable to find the Cytoscape log", e);
+		}
+		if (logLocation != null)
+			return new File(logLocation).toURI();
+		try {
+			return new URI("");
+		} catch (URISyntaxException e) {
+			return null;
+		}
+	}
+
 	@SuppressWarnings({"rawtypes", "unchecked"})
   private void setPortConfig(BundleContext context) throws Exception
   {

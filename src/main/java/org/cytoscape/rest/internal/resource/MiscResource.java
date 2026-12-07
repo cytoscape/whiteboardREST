@@ -11,7 +11,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.property.CyProperty;
@@ -32,7 +31,6 @@ import org.cytoscape.rest.internal.task.ResourceManager;
  * @servicetag Server status
  * 
  */
-@ApplicationScoped
 @Component(service = MiscResource.class, property = { "osgi.jaxrs.resource=true" }, immediate=true)
 @Path("/v1")
 public class MiscResource extends AbstractResource {
@@ -56,7 +54,7 @@ public class MiscResource extends AbstractResource {
 
 	public MiscResource() {
 		super();
-		System.out.println("MiscResource");
+		logger.debug("MiscResource created");
 	}
 
 	@Reference

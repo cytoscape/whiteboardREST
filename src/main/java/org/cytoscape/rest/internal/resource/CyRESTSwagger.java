@@ -18,7 +18,6 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.ci.CISwaggerConstants;
@@ -63,7 +62,6 @@ import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.tags.Tag;
 
-@ApplicationScoped
 @Component(service = CyRESTSwagger.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/v1/swagger.json")
 public class CyRESTSwagger extends AbstractResource
@@ -110,14 +108,14 @@ public class CyRESTSwagger extends AbstractResource
 	protected void init(ResourceManager manager) {
 		super.init(manager);
 
-		System.out.println("swagger init called");
+		logger.debug("Swagger init called");
 
 		BundleContext bundleContext = manager.getBundleContext();
 		try {
 			SwaggerResourceTracker swaggerResourceTracker = new SwaggerResourceTracker(bundleContext,bundleContext.createFilter(CyRESTConstants.ANY_SERVICE_FILTER), this);
 			swaggerResourceTracker.open();
 		} catch (Exception e) {
-			System.err.println("Unable to initialize resource tracker");
+			logger.error("Unable to initialize the Swagger resource tracker", e);
 		}
 
 		updateSwagger();
@@ -136,7 +134,6 @@ public class CyRESTSwagger extends AbstractResource
 	protected void buildSwagger()
 	{
 
-		System.out.println("buildSwagger == "+classes.size()+" classes");
 
 		String automationAppReport = manager.getAutomationAppTracker().getMarkdownReport(); 
 
@@ -156,13 +153,12 @@ public class CyRESTSwagger extends AbstractResource
 				.openApiConfiguration(oasConfiguration)
 				.buildContext(true);
 		} catch (OpenApiConfigurationException e) {
-			System.err.println(e.toString());
+			logger.warn("Unable to build the OpenAPI context", e);
 		}
 
 		Reader reader = new Reader(openAPI);
 
 		for (Class<?> clazz: classes) {
-			System.out.println("Reading class: "+clazz.toString());
 			reader.read(clazz, "", null, false, null, null, new LinkedHashSet<String>(), new ArrayList<Parameter>(), new HashSet<Class<?>>());
 		}
 
@@ -215,7 +211,7 @@ public class CyRESTSwagger extends AbstractResource
 
 					for (Map.Entry<String, ApiResponse> responseEntry : operation.getResponses().entrySet()) {
 
-						System.out.println("Wrapping " + responseEntry.getKey() + " response for path " + pathEntry.getKey() + " data model:" + responseEntry.getValue().getDescription());
+						logger.debug("Wrapping {} response for path {} data model: {}", responseEntry.getKey(), pathEntry.getKey(), responseEntry.getValue().getDescription());
 
 						Content content = responseEntry.getValue().getContent();
 						if (content != null) {
@@ -298,10 +294,8 @@ public class CyRESTSwagger extends AbstractResource
 	{
 		if (swaggerDefinition == null)
 		{
-			System.out.println("Building swagger");
 			buildSwagger();
 		}
-		System.out.println("Returning definition");
 		return swaggerDefinition;
 	}
 

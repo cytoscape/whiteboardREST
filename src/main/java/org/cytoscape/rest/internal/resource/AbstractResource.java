@@ -104,7 +104,7 @@ public abstract class AbstractResource {
 
 	/*
 	public void init(ResourceManager manager) {
-		System.out.println("AbstractResource init");
+		getResourceLogger().debug("AbstractResource init");
 		// this.manager = manager;
 		this.ciErrorFactory = new CIErrorFactoryImpl(null);
     this.ciExceptionFactory = new CIExceptionFactoryImpl();

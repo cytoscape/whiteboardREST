@@ -52,7 +52,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.application.CyApplicationManager;
@@ -119,7 +118,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@ApplicationScoped
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.NETWORKS_TAG)
 @Component(service = NetworkResource.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/v1/networks")
@@ -1372,7 +1370,7 @@ public class NetworkResource extends AbstractResource {
 						getResourceLogger(), e);
 			}
 		} else {
-			System.err.println("viewTask was null");
+			logger.warn("viewTask was null");
 		}
 
 		//throw getError("Could not get new network SUID.", new IllegalStateException(), Response.Status.INTERNAL_SERVER_ERROR);

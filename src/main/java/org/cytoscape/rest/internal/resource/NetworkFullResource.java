@@ -10,7 +10,6 @@ import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.model.CyNetwork;
@@ -28,7 +27,6 @@ import org.osgi.service.component.annotations.Component;
 import static org.cytoscape.rest.internal.resource.NetworkErrorConstants.*;
 import org.cytoscape.rest.internal.task.ResourceManager;
 
-@ApplicationScoped
 @Component(service = NetworkFullResource.class, property = { "osgi.jaxrs.resource=true" })
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.NETWORKS_TAG)
 @Path("/v1/networks.json")

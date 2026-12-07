@@ -21,7 +21,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.io.write.CyNetworkViewWriterFactory;
@@ -59,7 +58,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@ApplicationScoped
 @Component(service = CollectionResource.class, property = { "osgi.jaxrs.resource=true" })
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.COLLECTIONS_TAG)
 @Path("/v1/collections")
@@ -129,7 +127,7 @@ public class CollectionResource extends AbstractResource {
 
 	/*
 	public void init(ResourceManager manager) {
-		System.out.println("CollectionResource init");
+		logger.debug("CollectionResource init");
 		super.manager = manager;
 		this.tableMapper = new TableMapper();
 		this.mapper.registerModule(new TableModule());

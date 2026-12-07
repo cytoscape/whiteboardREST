@@ -24,7 +24,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.event.CyEventHelper;
@@ -77,7 +76,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@ApplicationScoped
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.VISUAL_STYLES_TAG)
 @Path("/v1/styles")
 public class StyleResource extends AbstractResource {

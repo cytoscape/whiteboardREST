@@ -7,7 +7,7 @@ import org.cytoscape.rest.internal.resource.AppsResource;
 import org.cytoscape.rest.internal.resource.CORSFilter;
 import org.cytoscape.rest.internal.resource.CollectionResource;
 // import org.cytoscape.rest.internal.resource.CyExceptionMapper;
-// import org.cytoscape.rest.internal.resource.CyRESTCommandSwagger;
+import org.cytoscape.rest.internal.resource.CyRESTCommandSwagger;
 // import org.cytoscape.rest.internal.resource.EventFlushRequestFilter;
 // import org.cytoscape.rest.internal.resource.EventFlushResponseFilter;
 import org.cytoscape.rest.internal.resource.GlobalTableResource;
@@ -46,7 +46,7 @@ public class CyRESTConstants {
 
 			// For Commands
 			CommandResource.class,
-			// CyRESTCommandSwagger.class,
+			CyRESTCommandSwagger.class,
 			
 			SwaggerUIResource.class,
 

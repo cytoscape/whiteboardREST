@@ -6,7 +6,6 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.osgi.service.component.annotations.Component;
@@ -19,7 +18,6 @@ import org.cytoscape.rest.internal.task.ResourceManager;
 
 import io.swagger.v3.oas.annotations.Parameter;
 
-@ApplicationScoped
 @Component(service = SwaggerUIResource.class, property = { 
 	"osgi.jaxrs.resource=true",
 	"osgi.http.whiteboard.resource.pattern=/v1/swaggerUI/swaggger-ui/*",
@@ -65,7 +63,7 @@ public class SwaggerUIResource extends AbstractResource {
 			InputStream stream = manager.getBundleResourceProvider().getResourceInputStream(path);
 			return (stream);
 		} catch (Exception e) {
-			System.out.println("Exception getting the stream: "+e.toString());
+			logger.warn("Exception getting the stream", e);
 		}
 		return null;
 	}

@@ -6,7 +6,6 @@ import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.ext.Provider;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -20,7 +19,6 @@ import org.cytoscape.event.CyEventHelper;
  * @author David Otasek
  *
  */
-@ApplicationScoped
 @Component(immediate=true)
 @Provider
 public class EventFlushRequestFilter implements ContainerRequestFilter {

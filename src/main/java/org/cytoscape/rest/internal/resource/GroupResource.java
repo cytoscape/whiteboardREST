@@ -16,7 +16,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.group.CyGroup;
@@ -49,7 +48,6 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-@ApplicationScoped
 @Component(service = GroupResource.class, property = { "osgi.jaxrs.resource=true" })
 @Path("/v1/networks/{networkId}/groups")
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.GROUPS_TAG)

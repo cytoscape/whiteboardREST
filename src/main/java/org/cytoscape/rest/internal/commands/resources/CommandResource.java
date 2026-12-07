@@ -20,7 +20,6 @@ import jakarta.ws.rs.core.MultivaluedMap;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
 
-import jakarta.enterprise.context.ApplicationScoped;
 import org.osgi.service.component.annotations.Reference;
 
 import org.cytoscape.ci.CIErrorFactory;
@@ -66,7 +65,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
  * 
  *
  */
-@ApplicationScoped
 @Component(service = CommandResource.class, property = { "osgi.jaxrs.resource=true" })
 @Tag(name = CyRESTSwagger.CyRESTSwaggerConfig.COMMANDS_TAG)
 @Path("/v1/commands")
@@ -293,7 +291,7 @@ public class CommandResource extends AbstractResource
 
 		/*
 		for (String key : queryParameters.keySet()) {
-			System.out.println("Parameter: " + key + " " + queryParameters.get(key));
+			logger.debug("Parameter: {} {}", key, queryParameters.get(key));
 		}*/
 
 		JSONResultTaskObserver jsonTaskObserver = new JSONResultTaskObserver(handler, ciErrorFactory, logger);
